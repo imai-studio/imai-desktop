@@ -1,42 +1,42 @@
 {
   "schemaVersion": 1,
   "channel": "stable",
-  "version": "0.1.904",
-  "sequence": 904,
-  "commit": "4fd011246681cb2db14ae485fddcad7f491ee2ac",
-  "publishedAt": "2026-12-17T22:25:21.101Z",
+  "version": "0.1.907",
+  "sequence": 907,
+  "commit": "dadceea1157831e6e02f282c4cd3575343b7d577",
+  "publishedAt": "2026-12-18T13:02:24.202Z",
   "assets": [
     {
-      "name": "IMAI-0.1.904-arm64.dmg",
+      "name": "IMAI-0.1.907-arm64.dmg",
       "arch": "arm64",
       "kind": "dmg",
-      "size": 129985867,
-      "sha256": "3a8c3943d15d336bd66ff22f967024c528e0a63bfe0b7bc2c074c24d767b469b",
-      "url": "https://downloads.imai.studio/desktop/stable/darwin/arm64/904/IMAI-0.1.904-arm64.dmg"
+      "size": 129978318,
+      "sha256": "703aff78d9e7ee17ddb11d4bad742b136683a9e087afc9673af1af625f94e750",
+      "url": "https://downloads.imai.studio/desktop/stable/darwin/arm64/907/IMAI-0.1.907-arm64.dmg"
     },
     {
-      "name": "IMAI-darwin-arm64-0.1.904.zip",
+      "name": "IMAI-darwin-arm64-0.1.907.zip",
       "arch": "arm64",
       "kind": "zip",
-      "size": 129685224,
-      "sha256": "0b6ad84ae5b631e10882beee363fa553a3a07b105c7a1b9a35a57643c9afcf9c",
-      "url": "https://downloads.imai.studio/desktop/stable/darwin/arm64/904/IMAI-darwin-arm64-0.1.904.zip"
+      "size": 129687710,
+      "sha256": "90ec998744495b091b5f137b8f50d777afad9d7bd2b32d48c9fa42a2fd6b1518",
+      "url": "https://downloads.imai.studio/desktop/stable/darwin/arm64/907/IMAI-darwin-arm64-0.1.907.zip"
     },
     {
-      "name": "IMAI-0.1.904-x64.dmg",
+      "name": "IMAI-0.1.907-x64.dmg",
       "arch": "x64",
       "kind": "dmg",
-      "size": 136850517,
-      "sha256": "52247a2d95138037ded6297fc281a61cc78d922b73fdde81cc1d1c689f471b42",
-      "url": "https://downloads.imai.studio/desktop/stable/darwin/x64/904/IMAI-0.1.904-x64.dmg"
+      "size": 136865406,
+      "sha256": "61cc38318b252766ddc48c848013001cfa405fd23273cb558d11b581926dc28c",
+      "url": "https://downloads.imai.studio/desktop/stable/darwin/x64/907/IMAI-0.1.907-x64.dmg"
     },
     {
-      "name": "IMAI-darwin-x64-0.1.904.zip",
+      "name": "IMAI-darwin-x64-0.1.907.zip",
       "arch": "x64",
       "kind": "zip",
-      "size": 136651265,
-      "sha256": "8cd3571645616ca728e9b812c7be30f1dce91499eaaabcf24cc10765035651f3",
-      "url": "https://downloads.imai.studio/desktop/stable/darwin/x64/904/IMAI-darwin-x64-0.1.904.zip"
+      "size": 136654246,
+      "sha256": "31240c94f2f54aecb5d055b7648b37d1d54cc818af85840f6c74e830b2d3ce03",
+      "url": "https://downloads.imai.studio/desktop/stable/darwin/x64/907/IMAI-darwin-x64-0.1.907.zip"
     }
   ]
 }
