@@ -1,6 +1,7 @@
 // Mirrors each channel's latest IMAI desktop release from downloads.imai.studio
 // as a GitHub release (see .github/workflows/publish.yml). Node built-ins and
-// the gh CLI only.
+// the gh CLI only. `node scripts/publish.mjs --dry-run` downloads and checks but
+// publishes nothing.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -12,7 +13,7 @@ const CHANNELS = ['stable', 'beta', 'preview'];
 const VERSION = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/;
 
 const gh = (args) => execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-const git = (args) => execFileSync('git', args, { stdio: 'inherit' });
+const DRY_RUN = process.argv.includes('--dry-run');
 
 function releaseExists(tag) {
   try {
@@ -73,13 +74,17 @@ for (const channel of CHANNELS) {
     '',
     'Open the disk image and drag IMAI to Applications. Signed with a Developer ID certificate and notarized by Apple; the app updates itself in place once installed.',
   ].join('\n');
-  // Recording the manifest keeps this repository active, so GitHub keeps the schedule running.
-  writeFileSync(`releases/${channel}.json`, text.endsWith('\n') ? text : `${text}\n`);
-  git(['add', `releases/${channel}.json`]);
-  git(['-c', 'user.name=imai-desktop-releases', '-c', 'user.email=41898282+github-actions[bot]@users.noreply.github.com', 'commit', '-q', '-m', `Release ${tag}`]);
-  git(['push', '-q', 'origin', 'HEAD:main']);
-  gh(['release', 'create', tag, ...files, '--title', `IMAI ${manifest.version}`, '--notes', notes, '--target', 'main',
-    ...(channel === 'stable' ? ['--latest'] : ['--prerelease', '--latest=false'])]);
+  // The manifest ships as a release asset, so nothing is committed to main (main is branch-protected).
+  const manifestPath = join(dir, 'release.json');
+  writeFileSync(manifestPath, text.endsWith('\n') ? text : `${text}\n`);
+  files.push(manifestPath);
+  const createArgs = ['release', 'create', tag, ...files, '--title', `IMAI ${manifest.version}`, '--notes', notes, '--target', 'main',
+    ...(channel === 'stable' ? ['--latest'] : ['--prerelease', '--latest=false'])];
+  if (DRY_RUN) {
+    console.log(`${channel}: dry run, would run gh ${createArgs.map((arg) => (arg.startsWith(dir) ? arg.slice(dir.length + 1) : arg)).join(' ')}`);
+    continue;
+  }
+  gh(createArgs);
   console.log(`${channel}: published ${tag}`);
   published += 1;
 }

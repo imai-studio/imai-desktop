@@ -10,8 +10,7 @@ on:
     - cron: '*/10 * * * *'
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: publish
@@ -21,9 +20,22 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write # create releases
+      actions: write # keep this schedule enabled
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - name: Mirror new releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/publish.mjs
+      # GitHub disables a public repository's schedule after 60 days without
+      # activity. Releases no longer commit to main (it is branch-protected),
+      # so re-enable this workflow on every run to keep the schedule alive.
+      - name: Keep the schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/publish.yml/enable"
